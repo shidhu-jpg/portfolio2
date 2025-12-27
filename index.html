@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildWithShidhu | Premium Web Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Professional Designer Color Palette */
+            --bg-dark: #0c0c0c;
+            --bg-card: rgba(25, 25, 25, 0.7);
+            --accent-gold: #c5a358; /* Muted gold for premium feel */
+            --text-primary: #f4f4f5;
+            --text-secondary: #9494a3;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0c0c0c 50%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        section {
+            padding: 100px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- Components --- */
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--glass);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #000;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary {
+            background: var(--glass);
+            color: #ffffff;
+            border: 1px solid var(--border-light);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255,255,255,0.15);
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            text-align: center;
+        }
+
+        .hero p {
+            margin: 0 auto 40px auto;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Card Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(40, 40, 40, 0.4);
+        }
+
+        /* --- Process Section --- */
+        .process-item {
+            border-left: 1px solid var(--border-light);
+            padding-left: 30px;
+            padding-bottom: 50px;
+            position: relative;
+        }
+
+        .process-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 9px;
+            height: 9px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Desktop Layout */
+        @media (min-width: 768px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+            .cta-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <span class="badge">Premium Digital Craft</span>
+        <h1>I build clean, effective websites that help businesses look credible online.</h1>
+        <p>Expert web solutions for local businesses and global brands. Focused on clarity, reliability, and results.</p>
+        
+        <div class="cta-group">
+            <a href="tel:+919341784664" class="btn btn-primary">Book a Call</a>
+            <a href="https://wa.me/919341784664" class="btn btn-secondary">WhatsApp Me</a>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <span class="badge">About Me</span>
+        <h2>Your online presence should be your strongest asset.</h2>
+        <p>I specialize in stripping away the noise. My work focuses on outcome-driven design that builds trust with your visitors. Whether you're a local institute or a global service provider, I ensure your first impression is professional and lasting.</p>
+    </section>
+
+    <section class="reveal">
+        <span class="badge">Services</span>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--accent-gold); margin-bottom: 10px;">One-Page Essentials</h3>
+                <p>Perfect for local businesses, libraries, and landing pages. Clean and high-converting.</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--accent-gold); margin-bottom: 10px;">Custom Web Builds</h3>
+                <p>Tailored multi-section websites designed for complex needs and global scalability.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <span class="badge">Case Studies</span>
+        <div class="grid">
+            <a href="https://divyabeautyparlour.in" target="_blank" class="card" style="grid-column: 1 / -1;">
+                <span style="font-size: 12px; color: var(--accent-gold);">FEATURED PROJECT</span>
+                <h3 style="font-size: 1.8rem; margin: 10px 0;"> Parlour </h3>
+                <p>A clean, functional interface for a parlour to showcase their work . (Real Project) →</p>
+            </a>
+        <div class="grid">
+            <a href="https://sakshienterprise.shop" target="_blank" class="card" style="grid-column: 1 / -1;">
+                <span style="font-size: 12px; color: var(--accent-gold);">FEATURED PROJECT</span>
+                <h3 style="font-size: 1.8rem; margin: 10px 0;">Electronic shop </h3>
+                <p>To gain trust and client to the shop directly  (Real Project) →</p>
+            </a>
+         <a href="https://shidhu-jpg.github.io/demo/" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration: none; display: block;">
+    <span style="font-size: 11px; color: var(--text-secondary); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">Demo Project</span>
+    <h3 style="margin: 10px 0; color: var(--text-primary); font-size: 1.4rem;">Electronic Showroom</h3>
+    <p style="color: var(--text-secondary); font-size: 1rem; margin-bottom: 15px;">Premium site to showcase products as a digital showroom.</p>
+    <span style="color: var(--accent-gold); font-size: 14px; font-weight: 600;">View Demo →</span>
+</a>
+            <div class="card">
+                <h3>Corporate Identity</h3>
+                <p>Professional multi-page site for a consulting firm.</p>
+            </div>
+            <div class="card">
+                <h3>Personal Brand</h3>
+                <p>High-converting landing page for an online educator.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <span class="badge">The Workflow</span>
+        <div class="process-item">
+            <h3>01. Discuss Requirements</h3>
+            <p>Defining goals and audience.</p>
+        </div>
+        <div class="process-item">
+            <h3>02. Design & Build</h3>
+            <p>Focusing on speed and credibility.</p>
+        </div>
+        <div class="process-item">
+            <h3>03. Review & Refine</h3>
+            <p>Fine-tuning for perfection.</p>
+        </div>
+        <div class="process-item" style="padding-bottom: 0;">
+            <h3>04. Launch</h3>
+            <p>Ready for your audience.</p>
+        </div>
+    </section>
+
+    <section class="reveal" style="text-align: center; padding-bottom: 120px;">
+        <span class="badge">Ready to start?</span>
+        <h2>Let's build something credible.</h2>
+        <div class="cta-group" style="margin-top: 40px;">
+            <a href="tel:+919341784664" class="btn btn-primary">Book a Call</a>
+            <a href="https://wa.me/919341784664" class="btn btn-secondary">WhatsApp Me</a>
+        </div>
+    </section>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
